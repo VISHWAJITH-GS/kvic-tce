@@ -19,10 +19,10 @@ const SPOKE = 'M26,-13 L58,-15 Q74,-19 90,-11 L296,-5.5 L296,5.5 L90,11 Q74,19 5
 function Beam({
   x1, y1, x2, y2, w, fill = 'url(#gwWood)',
 }: { x1: number; y1: number; x2: number; y2: number; w: number; fill?: string }) {
-  const len = Math.hypot(x2 - x1, y2 - y1);
-  const a = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+  const len = Math.round(Math.hypot(x2 - x1, y2 - y1) * 100) / 100;
+  const a = Math.round(((Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI) * 100) / 100;
   return (
-    <g transform={`translate(${x1} ${y1}) rotate(${a})`}>
+    <g transform={`translate(${x1} ${y1}) rotate(${a})`} suppressHydrationWarning>
       <rect x={0} y={-w / 2} width={len} height={w} rx={w * 0.18} fill={fill} filter="url(#gwGrain)" />
       <rect x={2} y={-w / 2 + 1.5} width={Math.max(0, len - 4)} height={Math.max(1.5, w * 0.06)} fill="#ffdcaa" opacity={0.22} />
       <rect x={2} y={w / 2 - 3} width={Math.max(0, len - 4)} height={2} fill="#000" opacity={0.25} />
@@ -54,7 +54,7 @@ export default function ContourBackdrop() {
   );
 
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden" style={{ background: '#1a0f08' }}>
+    <div aria-hidden suppressHydrationWarning className="pointer-events-none absolute inset-0 overflow-hidden" style={{ background: '#1a0f08' }}>
       {/* --------- layer 1: wall, floor, shadows --------- */}
       <svg {...svgProps}>
         <defs>
