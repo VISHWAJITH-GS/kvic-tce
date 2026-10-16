@@ -42,9 +42,11 @@ const SOCIAL_LINKS = [
 
 const Footer = () => {
   return (
-    <footer className="relative bg-[#23150d] text-white">
-      <ContourBackdrop />
-      <div className="relative">
+    <footer className="relative bg-[#23150d] text-white overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none opacity-20">
+        <ContourBackdrop />
+      </div>
+      <div className="relative z-10">
 
       <div className="border-b border-white/10 px-6 sm:px-10 md:px-16 py-10 md:py-14">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-start md:justify-between gap-10 md:gap-6">

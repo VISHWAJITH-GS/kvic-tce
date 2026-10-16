@@ -1,219 +1,232 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
-import {
-  CalendarBlank,
-  CurrencyInr,
-  Envelope,
-  GraduationCap,
-  MapPin,
-  Phone,
-  Sparkle,
-  Ticket,
-  UsersThree,
-} from '@phosphor-icons/react';
-import { formatEventWindow, posterUrl, type EventItem } from './data';
-import { useLenis } from '../components/SmoothScrolling';
-import RegisterAction from './RegisterAction';
-import RecompileText from '../components/RecompileText';
+import { useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import type { GalleryEvent } from './eventsData';
 import { useLanguage } from '../context/LanguageContext';
 
-function MetaRow({ icon, label, value }: { icon: React.ReactNode; label: React.ReactNode; value: React.ReactNode }) {
-  return (
-    <div className="flex items-start gap-2.5 min-w-0">
-      <span className="text-[#d49b6a] shrink-0 mt-0.5">{icon}</span>
-      <div className="flex flex-col min-w-0">
-        <span className="font-terminal text-[9px] uppercase tracking-[0.2em] text-[#d49b6a]/40">{label}</span>
-        <span className="text-white text-xs sm:text-sm font-semibold truncate">{value}</span>
-      </div>
-    </div>
-  );
+const overlayVariants = {
+  hidden: { opacity: 0, backdropFilter: 'blur(0px)' },
+  visible: {
+    opacity: 1,
+    backdropFilter: 'blur(6px)',
+    transition: { duration: 0.25, ease: 'easeOut' },
+  },
+  exit: {
+    opacity: 0,
+    backdropFilter: 'blur(0px)',
+    transition: { duration: 0.2, ease: 'easeIn' },
+  },
+};
+
+const modalVariants = {
+  hidden: {
+    opacity: 0,
+    scale: 0.92,
+    y: 36,
+  },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: {
+      type: 'spring',
+      stiffness: 280,
+      damping: 26,
+      mass: 0.9,
+    },
+  },
+  exit: {
+    opacity: 0,
+    scale: 0.95,
+    y: 24,
+    transition: { duration: 0.2, ease: 'easeInOut' },
+  },
+};
+
+interface EventModalProps {
+  event: GalleryEvent | null;
+  onClose: () => void;
 }
 
-export default function EventModal({
-  event,
-  onClose,
-}: {
-  event: EventItem | null;
-  onClose: () => void;
-}) {
-  const { lang } = useLanguage();
-  const lenis = useLenis();
-  const [flash, setFlash] = useState(true);
+export default function EventModal({ event, onClose }: EventModalProps) {
+  const { language } = useLanguage();
 
   useEffect(() => {
-    if (!event) return;
-    setFlash(true);
-    const t = setTimeout(() => setFlash(false), 220);
-    return () => clearTimeout(t);
-  }, [event]);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
+    const handler = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-    window.addEventListener('keydown', onKey);
-    lenis?.stop();
-    const html = document.documentElement;
-    const body = document.body;
-    const oh = html.style.overflow;
-    const ob = body.style.overflow;
-    html.style.overflow = 'hidden';
-    body.style.overflow = 'hidden';
-    return () => {
-      lenis?.start();
-      window.removeEventListener('keydown', onKey);
-      html.style.overflow = oh;
-      body.style.overflow = ob;
-    };
-  }, [lenis, onClose]);
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [onClose]);
+
+  useEffect(() => {
+    if (event) {
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = '';
+      };
+    }
+  }, [event]);
 
   if (!event) return null;
 
+  const isEn = language === 'en';
+  const title = isEn ? event.titleEn || event.title : event.titleTa || event.title;
+  const topics = isEn ? event.topicsEn || event.topics : event.topics;
+  const rules = isEn ? event.rulesEn || event.rules : event.rules;
+  const evaluation = isEn ? event.evaluationEn || event.evaluation : event.evaluation;
+
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-[600] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
-      onClick={onClose}
-      data-no-context-menu
-    >
+    <AnimatePresence>
       <motion.div
-        onClick={(e) => e.stopPropagation()}
-        onContextMenu={(e) => e.preventDefault()}
-        initial={{ opacity: 0, scale: 0.94, y: 16 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.96, y: 10 }}
-        transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-        className="relative rounded-xl overflow-hidden border border-[#d49b6a]/25 bg-[#140b06]
-          w-full max-w-2xl max-h-[88dvh] flex flex-col"
-        style={{ boxShadow: '0 0 0 1px rgba(212, 155, 106,0.15), 0 40px 100px rgba(0,0,0,0.85)' }}
+        className="fixed inset-0 z-[500] flex items-center justify-center p-3 sm:p-5 md:p-8 bg-black/80 backdrop-blur-sm overflow-y-auto"
+        variants={overlayVariants}
+        initial="hidden"
+        animate="visible"
+        exit="exit"
+        onClick={onClose}
       >
-        <div className="relative flex items-center px-4 py-2.5 bg-[#1a0f09] border-b border-[#d49b6a]/10 select-none shrink-0">
+        <motion.div
+          className="relative w-full max-w-4xl max-h-[92svh] md:max-h-[88vh] overflow-hidden bg-[#180d07] rounded-2xl shadow-2xl border border-[#d49b6a]/40 text-[#dfc6ab] flex flex-col"
+          variants={modalVariants}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {/* Close button */}
           <button
             onClick={onClose}
+            className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 text-[#d49b6a] hover:text-white text-2xl leading-none w-10 h-10 flex items-center justify-center rounded-full bg-[#23150d]/90 border border-[#d49b6a]/40 hover:bg-[#d49b6a] hover:text-[#23150d] transition-all"
             aria-label="Close"
-            data-cursor="Close"
-            className="w-[12px] h-[12px] rounded-full bg-[#FF5F56] hover:bg-[#FF5F56]/80 transition-colors shrink-0"
-          />
-          <span className="absolute left-1/2 -translate-x-1/2 font-terminal text-[10px] uppercase tracking-[0.2em] text-[#d49b6a]/50 truncate max-w-[70%]">
-            {event.id}.sh · details
-          </span>
-        </div>
+          >
+            ×
+          </button>
 
-        <div className="flex gap-4 sm:gap-5 px-5 sm:px-7 pt-6 sm:pt-7 shrink-0">
-          <div className="relative w-24 sm:w-32 md:w-36 aspect-[3/4] shrink-0 overflow-hidden rounded-md border border-[#d49b6a]/15">
-            <img
-              src={posterUrl(event.posterPath)}
-              alt=""
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-            <div aria-hidden className="terminal-scanlines opacity-25" />
-            {flash && (
-              <motion.div
-                aria-hidden
-                initial={{ opacity: 0.85 }}
-                animate={{ opacity: 0 }}
-                transition={{ duration: 0.18, ease: 'easeOut' }}
-                className="absolute inset-0 bg-white pointer-events-none"
+          <div className="grid md:grid-cols-[minmax(260px,0.85fr)_1fr] flex-1 overflow-hidden">
+            {/* Left visual card panel */}
+            <div className="relative min-h-[220px] md:min-h-full bg-[#23150d] border-b md:border-b-0 md:border-r border-[#d49b6a]/20 flex flex-col justify-end p-6">
+              <img
+                src={event.image}
+                alt={title}
+                className="absolute inset-0 w-full h-full object-cover opacity-35"
+                loading="lazy"
               />
-            )}
-          </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#180d07] via-[#180d07]/70 to-transparent" />
 
-          <div className="flex flex-col justify-center gap-2 min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-terminal text-[10px] uppercase tracking-[0.2em] text-[#d49b6a]/50">
-                <RecompileText en={event.clubNameEn || event.clubName} ta={event.clubNameTa || event.clubName} />
-              </span>
-              {event.isSpecialEvent && (
-                <span className="flex items-center gap-1 rounded-full bg-[#d49b6a] px-2 py-0.5">
-                  <Sparkle size={9} weight="fill" className="text-[#23150d]" />
-                  <span className="font-bold uppercase tracking-[0.15em] text-[8px] text-[#23150d]">
-                    <RecompileText en="Flagship" ta="முக்கிய நிகழ்வு" />
-                  </span>
+              <div className="relative z-10">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#d49b6a]/20 border border-[#d49b6a]/40 text-[#d49b6a] text-xs font-bold uppercase tracking-wider mb-2">
+                  TCE Madurai & KVIC
                 </span>
-              )}
-            </div>
-            <h2 className="font-clash font-bold text-[#dfc6ab] text-xl sm:text-2xl md:text-3xl leading-tight">
-              <RecompileText en={event.eventNameEn || event.eventName} ta={event.eventNameTa || event.eventName} />
-            </h2>
-          </div>
-        </div>
-
-        <div className="terminal-scroll flex-1 min-h-0 overflow-y-auto px-5 sm:px-7 py-4" data-lenis-prevent>
-          <div className="text-[#dfc6ab]/90 text-sm sm:text-[15px] leading-relaxed whitespace-pre-line font-sans">
-            <RecompileText
-              en={event.longDescriptionEn || event.longDescription}
-              ta={event.longDescriptionTa || event.longDescription}
-            />
-          </div>
-        </div>
-
-        <div className="px-5 sm:px-7 pb-6 sm:pb-7 shrink-0">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-4 sm:gap-y-5 py-5 border-y border-[#d49b6a]/10 mb-6">
-            <MetaRow
-              icon={<CalendarBlank size={15} weight="bold" />}
-              label={<RecompileText en="When" ta="நேரம்" />}
-              value={formatEventWindow(event.startDateTime, event.endDateTime, lang)}
-            />
-            <MetaRow
-              icon={<MapPin size={15} weight="bold" />}
-              label={<RecompileText en="Venue" ta="இடம்" />}
-              value={<RecompileText en={event.eventVenueEn || event.eventVenue} ta={event.eventVenueTa || event.eventVenue} />}
-            />
-            <MetaRow
-              icon={<UsersThree size={15} weight="bold" />}
-              label={<RecompileText en="Participation" ta="பங்கேற்பு" />}
-              value={<RecompileText en={event.participationTypeEn || event.participationType} ta={event.participationTypeTa || event.participationType} />}
-            />
-            <MetaRow
-              icon={<CurrencyInr size={15} weight="bold" />}
-              label={<RecompileText en="Entry Fee" ta="கட்டணம்" />}
-              value={<RecompileText en="Free Entry" ta="இலவசம் (Free)" />}
-            />
-            <MetaRow
-              icon={<Ticket size={15} weight="bold" />}
-              label={<RecompileText en="Event Type" ta="நிகழ்வு வகை" />}
-              value={<RecompileText en={event.eventTypeEn || event.eventType} ta={event.eventTypeTa || event.eventType} />}
-            />
-            <MetaRow
-              icon={<GraduationCap size={15} weight="bold" />}
-              label={<RecompileText en="Open To" ta="அனுமதி" />}
-              value={<RecompileText en={event.eventForEn || event.eventFor} ta={event.eventForTa || event.eventFor} />}
-            />
-          </div>
-
-          {event.facultyCoordName && (
-            <div className="flex flex-col gap-2 mb-6">
-              <span className="font-terminal text-[9px] uppercase tracking-[0.2em] text-[#d49b6a]/40">
-                <RecompileText en="Event Coordinator" ta="நிகழ்வு ஒருங்கிணைப்பாளர்" />
-              </span>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                <span className="text-[#dfc6ab] text-sm font-semibold">
-                  <RecompileText en="KVIC & TCE Event Coordinator" ta={event.facultyCoordName} />
-                </span>
-                {event.facultyCoordEmail && (
-                  <a href={`mailto:${event.facultyCoordEmail}`} data-cursor="Email" className="flex items-center gap-1.5 text-[#d49b6a]/70 hover:text-[#d49b6a] text-xs transition-colors">
-                    <Envelope size={13} weight="bold" />
-                    {event.facultyCoordEmail}
-                  </a>
-                )}
-                {event.facultyCoordMobile && (
-                  <a href={`tel:${event.facultyCoordMobile}`} data-cursor="Call" className="flex items-center gap-1.5 text-[#d49b6a]/70 hover:text-[#d49b6a] text-xs transition-colors">
-                    <Phone size={13} weight="bold" />
-                    {event.facultyCoordMobile}
-                  </a>
-                )}
+                <h2 className="text-white text-xl sm:text-2xl font-clash font-bold leading-tight mb-2">
+                  {title}
+                </h2>
+                <p className="text-xs text-[#dfc6ab]/70">
+                  📍 {event.venue}
+                </p>
+                <p className="text-xs text-[#d49b6a] font-semibold mt-1">
+                  🗓️ {event.date}
+                </p>
               </div>
             </div>
-          )}
 
-          <RegisterAction event={event} />
-        </div>
+            {/* Right details panel */}
+            <div className="flex flex-col flex-1 overflow-hidden bg-[#160a04]/90">
+              {/* Scrollable content */}
+              <div className="flex-1 overflow-y-auto px-5 sm:px-7 py-6 space-y-5">
+                {/* Topics */}
+                {topics && topics.length > 0 && (
+                  <div>
+                    <h3 className="flex items-center gap-2 text-[#d49b6a] font-bold text-sm sm:text-base mb-3 uppercase tracking-wider">
+                      <span>◆</span> {isEn ? 'Topics' : 'தலைப்புகள்'}
+                    </h3>
+                    <ul className="space-y-2">
+                      {topics.map((topic, i) => (
+                        <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#dfc6ab]/90 leading-relaxed">
+                          <span className="text-[#d49b6a] mt-0.5 shrink-0 font-bold">›</span>
+                          <span>{topic}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <div className="h-px bg-gradient-to-r from-transparent via-[#d49b6a]/30 to-transparent my-3" />
+
+                {/* Rules */}
+                {rules && rules.length > 0 && (
+                  <div>
+                    <h3 className="flex items-center gap-2 text-[#d49b6a] font-bold text-sm sm:text-base mb-3 uppercase tracking-wider">
+                      <span>◆</span> {isEn ? 'Rules & Guidelines' : 'விதிமுறைகள்'}
+                    </h3>
+                    <ul className="space-y-2.5">
+                      {rules.map((rule, i) => {
+                        const isFeeRule = rule.includes('கட்டணம்') || rule.includes('Fee');
+                        return (
+                          <li
+                            key={i}
+                            className={`flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed ${
+                              isFeeRule
+                                ? 'font-bold text-[#d49b6a] bg-[#d49b6a]/15 border border-[#d49b6a]/40 rounded-lg p-2.5'
+                                : 'text-[#dfc6ab]/85'
+                            }`}
+                          >
+                            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#d49b6a]/20 text-[#d49b6a] text-xs font-bold shrink-0 mt-0.5">
+                              {i + 1}
+                            </span>
+                            <span>{rule}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
+
+                {/* Evaluation Criteria */}
+                {evaluation && evaluation.length > 0 && (
+                  <>
+                    <div className="h-px bg-gradient-to-r from-transparent via-[#d49b6a]/30 to-transparent my-3" />
+                    <div>
+                      <h3 className="flex items-center gap-2 text-[#d49b6a] font-bold text-sm sm:text-base mb-3 uppercase tracking-wider">
+                        <span>◆</span> {isEn ? 'Evaluation Criteria' : 'மதிப்பீட்டு அளவுகோல்கள்'}
+                      </h3>
+                      <div className="flex flex-wrap gap-2">
+                        {evaluation.map((item, i) => (
+                          <span
+                            key={i}
+                            className="px-3 py-1 bg-[#23150d] border border-[#d49b6a]/35 rounded-full text-[#dfc6ab] text-xs font-medium"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
+
+              {/* Floating register button at bottom */}
+              <div className="p-4 sm:p-5 border-t border-[#d49b6a]/20 bg-[#1a0c05] flex items-center justify-between gap-4">
+                <span className="text-xs text-[#dfc6ab]/70 hidden sm:inline">
+                  {isEn ? 'E-Certificate for all attendees' : 'அனைவருக்கும் E-சான்றிதழ் வழங்கப்படும்'}
+                </span>
+                <motion.a
+                  href={event.formUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#d49b6a] text-[#23150d] font-bold text-sm sm:text-base px-7 py-3 rounded-xl shadow-lg hover:bg-[#e2aa7a] transition-colors"
+                >
+                  <span>{isEn ? 'Register Now' : 'பதிவு செய்ய'}</span>
+                  <span>→</span>
+                </motion.a>
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </motion.div>
-    </motion.div>
+    </AnimatePresence>
   );
 }
