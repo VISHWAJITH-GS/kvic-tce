@@ -16,7 +16,7 @@ const HOVER_SELECTOR = 'a, button, [role="button"]';
 const SPOKE_DIAMETERS = [0, 30, 60, 90, 120, 150]; // 6 diameters spanning across the circle
 const BASE_SPEED = 0.55; // gentle ambient spin speed (deg/frame)
 const CLICK_BURST_SPEED = 20; // fast spin burst when clicked
-const DECELERATION_RATE = 1; // lower slowdown rate: spins down much more slowly and smoothly
+const DECELERATION_RATE = 0.978; // lower slowdown rate: spins down much more slowly and smoothly
 
 export default function CustomCursor() {
   const pathname = usePathname();
