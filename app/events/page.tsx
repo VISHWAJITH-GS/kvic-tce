@@ -7,11 +7,11 @@ import { EVENTS_MAINTENANCE } from '../maintenance';
 export const revalidate = 900;
 
 export const metadata = {
-  title: 'Events | மக்கள் கல்வித் திட்டம்',
+  title: 'நிகழ்வுகள் & போட்டிகள் | மக்கள் கல்வித் திட்டம்',
 };
 
 export default async function EventsPage() {
-  if (EVENTS_MAINTENANCE) return <UnderMaintenance title="Events" />;
+  if (EVENTS_MAINTENANCE) return <UnderMaintenance title="நிகழ்வுகள்" />;
 
   const events = await fetchEventsList();
   return (

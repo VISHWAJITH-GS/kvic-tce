@@ -55,15 +55,15 @@ const Footer = () => {
             <div className="flex items-center gap-3">
               <img
                 src="/tce-logo.png"
-                alt="Thiagarajar College of Engineering"
+                alt="தியாகராசர் பொறியியற் கல்லூரி"
                 className="h-10 w-auto object-contain"
               />
               <span className="font-clash font-bold text-lg sm:text-xl tracking-wide uppercase text-white">
-                <RecompileText en="PEOPLE'S EDUCATION PROGRAMME" ta="மக்கள் கல்வித் திட்டம்" />
+                மக்கள் கல்வித் திட்டம்
               </span>
             </div>
             <p className="text-[#d49b6a]/80 text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] mt-1">
-              Thiagarajar College of Engineering
+              தியாகராசர் பொறியியற் கல்லூரி, மதுரை
             </p>
             <div className="flex items-center gap-4 mt-3">
               {SOCIAL_LINKS.map((s) => (
@@ -87,23 +87,23 @@ const Footer = () => {
 
           <div className="flex flex-col gap-2">
             <span className="text-[10px] uppercase tracking-[0.25em] text-white/40 font-semibold mb-1">
-              Pages
+              பக்கங்கள்
             </span>
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                data-cursor={link.labelEn}
+                data-cursor={link.labelTa}
                 className="text-sm sm:text-base font-semibold text-white/70 hover:text-[#d49b6a] transition-colors duration-200 uppercase tracking-wide"
               >
-                <RecompileText en={link.labelEn} ta={link.labelTa} />
+                {link.labelTa}
               </Link>
             ))}
           </div>
 
           <div className="flex flex-col gap-2">
             <span className="text-[10px] uppercase tracking-[0.25em] text-white/40 font-semibold mb-1">
-              Contact & Venue
+              தொடர்பு & முகவரி
             </span>
             <a
               href="mailto:contact@tce.edu"
@@ -113,13 +113,13 @@ const Footer = () => {
               contact@tce.edu
             </a>
             <span className="text-sm font-semibold text-white/50">
-              Thiagarajar College of Engineering
+              தியாகராசர் பொறியியற் கல்லூரி
             </span>
             <span className="text-sm font-semibold text-white/50">
-              Thiruparankundram, Madurai 625015
+              திருப்பரங்குன்றம், மதுரை 625015
             </span>
-            <span className="text-xs text-[#d49b6a]/80 mt-1">
-              Khadi and Village Industries Commission (KVIC), Ministry of MSME, Govt. of India
+            <span className="text-xs text-[#d49b6a]/80 mt-1 leading-relaxed">
+              கதர் மற்றும் கிராமத் தொழில்கள் ஆணையம் (KVIC), குறு, சிறு மற்றும் நடுத்தரத் தொழில் அமைச்சகம், இந்திய அரசு
             </span>
           </div>
 
@@ -129,14 +129,13 @@ const Footer = () => {
       <div className="px-6 sm:px-10 md:px-16 py-5">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-center sm:text-left">
           <p className="text-[11px] sm:text-xs text-white/40 uppercase tracking-[0.15em] leading-relaxed">
-            Organized jointly by{" "}
-            <span className="text-[#d49b6a]/80">KVIC & Thiagarajar College of Engineering</span>
+            இணைந்து வழங்குவோர்:{" "}
+            <span className="text-[#d49b6a]/80">KVIC & தியாகராசர் பொறியியற் கல்லூரி</span>
             {" · "}
-            <span className="text-white/50">Madurai, Tamil Nadu</span>
+            <span className="text-white/50">மதுரை, தமிழ்நாடு</span>
           </p>
           <p className="text-[11px] sm:text-xs text-white/30 uppercase tracking-[0.15em]">
-            © {new Date().getFullYear()}{" "}
-            <RecompileText en="People's Education Programme" ta="மக்கள் கல்வித் திட்டம்" />. All rights reserved.
+            © {new Date().getFullYear()} மக்கள் கல்வித் திட்டம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.
           </p>
         </div>
       </div>

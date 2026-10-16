@@ -201,7 +201,7 @@ export default function CircularGallery({
                   {/* Top Badge */}
                   <div className="absolute top-3 left-3 z-10">
                     <span className="px-2.5 py-1 rounded-md bg-[#23150d]/90 border border-[#d49b6a]/40 text-[#d49b6a] text-[10px] font-bold tracking-wider uppercase">
-                      Event #{i + 1}
+                      நிகழ்வு #{i + 1}
                     </span>
                   </div>
 
@@ -225,7 +225,7 @@ export default function CircularGallery({
 
                   {/* Click to open rules */}
                   <div className="pt-2 border-t border-[#d49b6a]/15 flex items-center justify-between text-xs font-bold text-[#d49b6a]">
-                    <span>விதிகள் / Guidelines</span>
+                    <span>விதிமுறைகள் & விவரங்கள்</span>
                     <span className="transition-transform group-hover:translate-x-1">→</span>
                   </div>
                 </div>
@@ -239,19 +239,19 @@ export default function CircularGallery({
       <div className="flex items-center justify-center gap-6 mt-4">
         <button
           onClick={() => step(-1)}
-          aria-label="Previous event"
+          aria-label="முந்தைய நிகழ்வு"
           className="w-9 h-9 rounded-full border border-[#d49b6a]/40 bg-[#160a04] text-[#d49b6a] hover:bg-[#d49b6a] hover:text-[#160a04] transition-all flex items-center justify-center shadow-lg"
         >
           <CaretLeft size={18} weight="bold" />
         </button>
 
         <p className="text-xs text-[#d49b6a]/70 font-semibold tracking-wide">
-          ← இழுக்கவும் அல்லது உருட்டவும் / Drag or Scroll →
+          ← இழுக்கவும் அல்லது உருட்டவும் →
         </p>
 
         <button
           onClick={() => step(1)}
-          aria-label="Next event"
+          aria-label="அடுத்த நிகழ்வு"
           className="w-9 h-9 rounded-full border border-[#d49b6a]/40 bg-[#160a04] text-[#d49b6a] hover:bg-[#d49b6a] hover:text-[#160a04] transition-all flex items-center justify-center shadow-lg"
         >
           <CaretRight size={18} weight="bold" />

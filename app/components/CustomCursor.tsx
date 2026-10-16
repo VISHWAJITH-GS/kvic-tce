@@ -18,6 +18,18 @@ const BASE_SPEED = 0.55; // gentle ambient spin speed (deg/frame)
 const CLICK_BURST_SPEED = 20; // fast spin burst when clicked
 const DECELERATION_RATE = 0.978; // lower slowdown rate: spins down much more slowly and smoothly
 
+const CURSOR_TAMIL_MAP: Record<string, string> = {
+  Menu: 'பட்டியல்',
+  Close: 'மூடுக',
+  About: 'அறிமுகம்',
+  Events: 'நிகழ்வுகள்',
+  Homepage: 'முகப்பு',
+  Play: 'தொடங்கு',
+  Pause: 'நிறுத்து',
+  Email: 'மின்னஞ்சல்',
+  'Recompile to Change the Language': 'மொழியை மாற்றுக',
+};
+
 export default function CustomCursor() {
   const pathname = usePathname();
   const hidden = useIsTouchDevice();
@@ -182,15 +194,15 @@ export default function CustomCursor() {
           <motion.div
             key={mode}
             className="fixed top-0 left-0 pointer-events-none z-[999999] whitespace-nowrap
-              rounded-full border border-[#d49b6a]/40 bg-[#23150d] px-2 py-1
-              text-[10px] font-bold uppercase tracking-[0.15em] text-[#d49b6a]"
+              rounded-full border border-[#d49b6a]/40 bg-[#23150d] px-2.5 py-1
+              text-[10px] font-bold tracking-[0.1em] text-[#d49b6a]"
             style={{ x: mouseX, y: mouseY, translate: '16px 16px', willChange: 'transform' }}
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.85 }}
             transition={{ duration: 0.15 }}
           >
-            {mode}
+            {CURSOR_TAMIL_MAP[mode] || mode}
           </motion.div>
         )}
       </AnimatePresence>

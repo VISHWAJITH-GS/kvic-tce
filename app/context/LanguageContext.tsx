@@ -14,26 +14,25 @@ interface LanguageContextValue {
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
-  lang: 'en',
+  lang: 'ta',
   isRecompiling: false,
-  hasRecompiled: false,
+  hasRecompiled: true,
   triggerRecompile: () => {},
-  t: (en, _) => en,
+  t: (_, ta) => ta,
 });
 
 export const TAMIL_GLYPHS = 'அஆஇஈஉஊஎஏஐஒஓஔகஙசஞடணதநபமயரலவழளறனஃ௧௨௩௪௫௬௭௮௯௰';
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  // Website loads strictly as English initially
-  const [lang, setLang] = useState<Language>('en');
+  // Website loads strictly in Tamil
+  const [lang, setLang] = useState<Language>('ta');
   const [isRecompiling, setIsRecompiling] = useState(false);
-  const [hasRecompiled, setHasRecompiled] = useState(false);
+  const [hasRecompiled, setHasRecompiled] = useState(true);
 
   const performRecompile = useCallback((targetLang: Language) => {
     setIsRecompiling(true);
     playSound('keystroke');
 
-    // Update language immediately so smooth reveal begins cleanly without delay
     setLang(targetLang);
 
     setTimeout(() => {
@@ -42,15 +41,6 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       setHasRecompiled(true);
     }, 500);
   }, []);
-
-  // When user enters the website, load in English, then automatically recompile into Tamil
-  React.useEffect(() => {
-    const timer = setTimeout(() => {
-      performRecompile('ta');
-    }, 1800);
-
-    return () => clearTimeout(timer);
-  }, [performRecompile]);
 
   const triggerRecompile = useCallback(
     (toLang?: Language) => {
@@ -61,10 +51,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   );
 
   const t = useCallback(
-    (en: string, ta: string) => {
-      return lang === 'ta' ? ta : en;
+    (_en: string, ta: string) => {
+      return ta;
     },
-    [lang]
+    []
   );
 
   return (

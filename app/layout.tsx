@@ -10,14 +10,14 @@ import { LanguageProvider } from "./context/LanguageContext";
 import { SITE_MAINTENANCE_MODE } from "./maintenance";
 
 export const metadata: Metadata = {
-  title: "People's Education Programme · மக்கள் கல்வித் திட்டம் (2026-2027) | KVIC & TCE Madurai",
+  title: "மக்கள் கல்வித் திட்டம் (2026-2027) | KVIC & மதுரை TCE",
   description:
-    "People's Education Programme - Jointly organized by Khadi and Village Industries Commission (KVIC) & Thiagarajar College of Engineering (TCE), Madurai.",
+    "மக்கள் கல்வித் திட்டம் - கதர் மற்றும் கிராமத் தொழில்கள் ஆணையம் (KVIC) & மதுரை தியாகராசர் பொறியியற் கல்லூரி (TCE) இணைந்து நடத்தும் விழா.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className="antialiased">
+    <html lang="ta" suppressHydrationWarning className="antialiased">
       <head>
         <link rel="preload" as="image" href="/bg.svg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

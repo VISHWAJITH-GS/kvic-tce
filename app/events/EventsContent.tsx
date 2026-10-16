@@ -6,23 +6,19 @@ import { motion } from 'motion/react';
 import ContourBackdrop from '../components/ContourBackdrop';
 import EventModal from './EventModal';
 import { EVENTS_DATA, type GalleryEvent } from './eventsData';
-import { useLanguage } from '../context/LanguageContext';
-import RecompileText from '../components/RecompileText';
 
 // Dynamic import with SSR disabled for WebGL canvas
 const CircularGallery = dynamic(() => import('./CircularGallery'), {
   ssr: false,
   loading: () => (
     <div className="w-full h-[500px] flex items-center justify-center text-[#d49b6a]/60 text-sm">
-      Loading 3D Gallery...
+      3D கேலரி ஏற்றப்படுகிறது...
     </div>
   ),
 });
 
-export default function EventsContent({ events }: { events?: any } = {}) {
+export default function EventsContent({ events: _events }: { events?: any } = {}) {
   const [selectedEvent, setSelectedEvent] = useState<GalleryEvent | null>(null);
-  const { lang } = useLanguage();
-  const isEn = lang === 'en';
 
   return (
     <main className="relative min-h-[100dvh] bg-[#23150d] text-[#dfc6ab] overflow-x-hidden pt-28 sm:pt-36 pb-20">
@@ -45,10 +41,7 @@ export default function EventsContent({ events }: { events?: any } = {}) {
           </div>
 
           <h1 className="font-clash font-bold text-3xl sm:text-5xl md:text-6xl text-white mb-3 tracking-tight">
-            <RecompileText
-              en="Flagship Competitions & Events"
-              ta="நடைபெறும் போட்டிகள்"
-            />
+            நடைபெறும் போட்டிகள்
           </h1>
 
           <div className="flex items-center justify-center gap-4 my-4 max-w-xs mx-auto">
@@ -58,19 +51,13 @@ export default function EventsContent({ events }: { events?: any } = {}) {
           </div>
 
           <p className="text-[#dfc6ab]/75 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-            <RecompileText
-              en="Select any competition to view the official topics, rules, and register for participation."
-              ta="போட்டியை தேர்வு செய்து கிளிக் செய்யுங்கள் — விதிமுறைகள் மற்றும் பதிவு செய்வதற்கான பக்கம் திறக்கும்."
-            />
+            போட்டியை தேர்வு செய்து கிளிக் செய்யுங்கள் — தலைப்புகள், விதிமுறைகள் மற்றும் பதிவு செய்வதற்கான பக்கம் திறக்கும்.
           </p>
 
           <div className="mt-5 inline-flex items-center gap-2.5 rounded-full border border-[#d49b6a]/40 bg-[#160a04]/90 px-5 py-2.5 shadow-lg">
             <span className="text-[#d49b6a] text-sm">★</span>
             <p className="text-xs sm:text-sm font-semibold text-[#d49b6a]">
-              <RecompileText
-                en="E-Certificates will be awarded to all participants; prizes for winners."
-                ta="அனைத்து பங்கேற்பாளர்களுக்கும் E-Certificate வழங்கப்படும்; வெற்றியாளர்களுக்கு பரிசு வழங்கப்படும்."
-              />
+              அனைத்து பங்கேற்பாளர்களுக்கும் E-சான்றிதழ் வழங்கப்படும்; வெற்றியாளர்களுக்கு பரிசுகள் உண்டு.
             </p>
           </div>
         </motion.div>
@@ -108,7 +95,7 @@ export default function EventsContent({ events }: { events?: any } = {}) {
                 {i + 1}
               </span>
               <span className="text-sm font-semibold text-white/90 group-hover:text-white">
-                {isEn ? event.titleEn : event.titleTa}
+                {event.titleTa || event.title}
               </span>
               <span className="text-[#d49b6a] text-xs font-bold ml-1 transition-transform group-hover:translate-x-1">
                 →

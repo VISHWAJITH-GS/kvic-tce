@@ -11,8 +11,8 @@ import { useLanguage } from '../context/LanguageContext';
 import RecompileText from './RecompileText';
 
 export const NAV_LINKS = [
-  { href: '/about', labelEn: 'About', labelTa: 'அறிமுகம்', label: 'About' },
-  { href: '/events', labelEn: 'Events', labelTa: 'நிகழ்வுகள்', label: 'Events' },
+  { href: '/about', labelEn: 'அறிமுகம்', labelTa: 'அறிமுகம்', label: 'அறிமுகம்' },
+  { href: '/events', labelEn: 'நிகழ்வுகள்', labelTa: 'நிகழ்வுகள்', label: 'நிகழ்வுகள்' },
 ];
 
 function TerminalMenu({
@@ -33,7 +33,7 @@ function TerminalMenu({
       <button
         type="button"
         onClick={onClose}
-        aria-label="Close menu"
+        aria-label="மூடுக"
         data-cursor="Close"
         className="-mr-1 shrink-0 self-end px-1 py-2 text-lg tracking-[0.35em] text-[#d49b6a]
           transition-colors hover:text-[#dfc6ab]"
@@ -226,10 +226,10 @@ const Navbar = () => {
             className="flex flex-col justify-center"
           >
             <span className="font-clash font-bold whitespace-nowrap text-white hover:text-[#d49b6a] transition-colors duration-200 text-sm sm:text-base md:text-lg lg:text-xl tracking-wide leading-tight">
-              <RecompileText en="PEOPLE'S EDUCATION PROGRAMME" ta="மக்கள் கல்வித் திட்டம்" />
+              மக்கள் கல்வித் திட்டம்
             </span>
             <span className="text-[10px] sm:text-xs text-[#d49b6a]/80 font-medium tracking-wider uppercase leading-none hidden sm:block">
-              Thiagarajar College of Engineering
+              தியாகராசர் பொறியியற் கல்லூரி, மதுரை
             </span>
           </Link>
         </div>
@@ -242,12 +242,12 @@ const Navbar = () => {
               ref={(el) => { linkRefs.current[i] = el; }}
               onMouseEnter={() => handleMouseEnter(i)}
               onMouseLeave={() => handleMouseLeave(i)}
-              data-cursor={link.labelEn}
+              data-cursor={link.labelTa}
               className="relative text-white font-semibold uppercase cursor-pointer
                 text-sm tracking-wide lg:text-base lg:tracking-wider"
               style={{ textDecoration: 'none' }}
             >
-              <RecompileText en={link.labelEn} ta={link.labelTa} />
+              <span>{link.labelTa}</span>
               <span
                 className="nav-bar absolute left-0 -bottom-1 w-full h-[2px] bg-[#d49b6a]"
                 style={{ transform: 'scaleX(0)', transformOrigin: 'left center', display: 'block' }}
@@ -259,7 +259,7 @@ const Navbar = () => {
         <button
           onClick={toggleMenu}
           className="xl:hidden -mr-1 p-1.5 text-[#d49b6a] transition-colors hover:text-[#dfc6ab]"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-label={menuOpen ? 'மூடுக' : 'பட்டியல்'}
           aria-expanded={menuOpen}
         >
           <List size={28} />

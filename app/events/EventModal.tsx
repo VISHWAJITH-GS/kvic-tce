@@ -3,7 +3,6 @@
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import type { GalleryEvent } from './eventsData';
-import { useLanguage } from '../context/LanguageContext';
 
 const overlayVariants = {
   hidden: { opacity: 0, backdropFilter: 'blur(0px)' },
@@ -50,7 +49,6 @@ interface EventModalProps {
 }
 
 export default function EventModal({ event, onClose }: EventModalProps) {
-  const { lang } = useLanguage();
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -71,11 +69,10 @@ export default function EventModal({ event, onClose }: EventModalProps) {
 
   if (!event) return null;
 
-  const isEn = lang === 'en';
-  const title = isEn ? event.titleEn || event.title : event.titleTa || event.title;
-  const topics = isEn ? event.topicsEn || event.topics : event.topics;
-  const rules = isEn ? event.rulesEn || event.rules : event.rules;
-  const evaluation = isEn ? event.evaluationEn || event.evaluation : event.evaluation;
+  const title = event.titleTa || event.title;
+  const topics = event.topics;
+  const rules = event.rules;
+  const evaluation = event.evaluation;
 
   return (
     <AnimatePresence>
@@ -99,7 +96,7 @@ export default function EventModal({ event, onClose }: EventModalProps) {
           <button
             onClick={onClose}
             className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 text-[#d49b6a] hover:text-white text-2xl leading-none w-10 h-10 flex items-center justify-center rounded-full bg-[#23150d]/90 border border-[#d49b6a]/40 hover:bg-[#d49b6a] hover:text-[#23150d] transition-all"
-            aria-label="Close"
+            aria-label="மூடுக"
           >
             ×
           </button>
@@ -117,7 +114,7 @@ export default function EventModal({ event, onClose }: EventModalProps) {
 
               <div className="relative z-10">
                 <span className="inline-block px-3 py-1 rounded-full bg-[#d49b6a]/20 border border-[#d49b6a]/40 text-[#d49b6a] text-xs font-bold uppercase tracking-wider mb-2">
-                  TCE Madurai & KVIC
+                  மதுரை TCE & KVIC
                 </span>
                 <h2 className="text-white text-xl sm:text-2xl font-clash font-bold leading-tight mb-2">
                   {title}
@@ -139,7 +136,7 @@ export default function EventModal({ event, onClose }: EventModalProps) {
                 {topics && topics.length > 0 && (
                   <div>
                     <h3 className="flex items-center gap-2 text-[#d49b6a] font-bold text-sm sm:text-base mb-3 uppercase tracking-wider">
-                      <span>◆</span> {isEn ? 'Topics' : 'தலைப்புகள்'}
+                      <span>◆</span> தலைப்புகள்
                     </h3>
                     <ul className="space-y-2">
                       {topics.map((topic, i) => (
@@ -158,11 +155,11 @@ export default function EventModal({ event, onClose }: EventModalProps) {
                 {rules && rules.length > 0 && (
                   <div>
                     <h3 className="flex items-center gap-2 text-[#d49b6a] font-bold text-sm sm:text-base mb-3 uppercase tracking-wider">
-                      <span>◆</span> {isEn ? 'Rules & Guidelines' : 'விதிமுறைகள்'}
+                      <span>◆</span> விதிமுறைகள்
                     </h3>
                     <ul className="space-y-2.5">
                       {rules.map((rule, i) => {
-                        const isFeeRule = rule.includes('கட்டணம்') || rule.includes('Fee');
+                        const isFeeRule = rule.includes('கட்டணம்');
                         return (
                           <li
                             key={i}
@@ -189,7 +186,7 @@ export default function EventModal({ event, onClose }: EventModalProps) {
                     <div className="h-px bg-gradient-to-r from-transparent via-[#d49b6a]/30 to-transparent my-3" />
                     <div>
                       <h3 className="flex items-center gap-2 text-[#d49b6a] font-bold text-sm sm:text-base mb-3 uppercase tracking-wider">
-                        <span>◆</span> {isEn ? 'Evaluation Criteria' : 'மதிப்பீட்டு அளவுகோல்கள்'}
+                        <span>◆</span> மதிப்பீட்டு அளவுகோல்கள்
                       </h3>
                       <div className="flex flex-wrap gap-2">
                         {evaluation.map((item, i) => (
@@ -209,7 +206,7 @@ export default function EventModal({ event, onClose }: EventModalProps) {
               {/* Floating register button at bottom */}
               <div className="p-4 sm:p-5 border-t border-[#d49b6a]/20 bg-[#1a0c05] flex items-center justify-between gap-4">
                 <span className="text-xs text-[#dfc6ab]/70 hidden sm:inline">
-                  {isEn ? 'E-Certificate for all attendees' : 'அனைவருக்கும் E-சான்றிதழ் வழங்கப்படும்'}
+                  அனைவருக்கும் E-சான்றிதழ் வழங்கப்படும்
                 </span>
                 <motion.a
                   href={event.formUrl}
@@ -219,7 +216,7 @@ export default function EventModal({ event, onClose }: EventModalProps) {
                   whileTap={{ scale: 0.97 }}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#d49b6a] text-[#23150d] font-bold text-sm sm:text-base px-7 py-3 rounded-xl shadow-lg hover:bg-[#e2aa7a] transition-colors"
                 >
-                  <span>{isEn ? 'Register Now' : 'பதிவு செய்ய'}</span>
+                  <span>பதிவு செய்ய</span>
                   <span>→</span>
                 </motion.a>
               </div>
