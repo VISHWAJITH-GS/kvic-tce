@@ -21,8 +21,8 @@ const CircularGallery = dynamic(() => import('./CircularGallery'), {
 
 export default function EventsContent({ events }: { events?: any } = {}) {
   const [selectedEvent, setSelectedEvent] = useState<GalleryEvent | null>(null);
-  const { language } = useLanguage();
-  const isEn = language === 'en';
+  const { lang } = useLanguage();
+  const isEn = lang === 'en';
 
   return (
     <main className="relative min-h-[100dvh] bg-[#23150d] text-[#dfc6ab] overflow-x-hidden pt-28 sm:pt-36 pb-20">

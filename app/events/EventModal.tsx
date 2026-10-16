@@ -10,12 +10,12 @@ const overlayVariants = {
   visible: {
     opacity: 1,
     backdropFilter: 'blur(6px)',
-    transition: { duration: 0.25, ease: 'easeOut' },
+    transition: { duration: 0.25, ease: 'easeOut' as const },
   },
   exit: {
     opacity: 0,
     backdropFilter: 'blur(0px)',
-    transition: { duration: 0.2, ease: 'easeIn' },
+    transition: { duration: 0.2, ease: 'easeIn' as const },
   },
 };
 
@@ -30,7 +30,7 @@ const modalVariants = {
     scale: 1,
     y: 0,
     transition: {
-      type: 'spring',
+      type: 'spring' as const,
       stiffness: 280,
       damping: 26,
       mass: 0.9,
@@ -40,7 +40,7 @@ const modalVariants = {
     opacity: 0,
     scale: 0.95,
     y: 24,
-    transition: { duration: 0.2, ease: 'easeInOut' },
+    transition: { duration: 0.2, ease: 'easeInOut' as const },
   },
 };
 
@@ -50,7 +50,7 @@ interface EventModalProps {
 }
 
 export default function EventModal({ event, onClose }: EventModalProps) {
-  const { language } = useLanguage();
+  const { lang } = useLanguage();
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -71,7 +71,7 @@ export default function EventModal({ event, onClose }: EventModalProps) {
 
   if (!event) return null;
 
-  const isEn = language === 'en';
+  const isEn = lang === 'en';
   const title = isEn ? event.titleEn || event.title : event.titleTa || event.title;
   const topics = isEn ? event.topicsEn || event.topics : event.topics;
   const rules = isEn ? event.rulesEn || event.rules : event.rules;
