@@ -1,19 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { AnimatePresence, motion } from 'motion/react';
 import Countdown from './Countdown';
-import { playSound } from './SoundManager';
-import { markEggFound, HOME_EGG_KEY } from '../hooks/useEggsFound';
 import { useLanguage } from '../context/LanguageContext';
 import RecompileText from './RecompileText';
 
 const EN_TITLE = "PEOPLE'S EDUCATION PROGRAMME";
 const TA_TITLE = "மக்கள் கல்வித் திட்டம்";
-
-const REPLAY_TRIGGER_COUNT = 5;
-const FLASH_VISIBLE_MS = 2400;
 
 const Header = () => {
   const { lang, triggerRecompile } = useLanguage();
@@ -22,19 +16,9 @@ const Header = () => {
   const themeRef = useRef<HTMLDivElement>(null);
   const dateRef = useRef<HTMLParagraphElement>(null);
   const countdownRef = useRef<HTMLDivElement>(null);
-  const clicksRef = useRef(0);
-  const [flash, setFlash] = useState<string | null>(null);
 
   const handleTitleClick = useCallback(() => {
-    clicksRef.current += 1;
     triggerRecompile();
-
-    if (clicksRef.current === REPLAY_TRIGGER_COUNT) {
-      markEggFound(HOME_EGG_KEY);
-      playSound('toggle');
-      setFlash('Thiagarajar College of Engineering · மக்கள் கல்வித் திட்டம்');
-      setTimeout(() => setFlash(null), FLASH_VISIBLE_MS);
-    }
   }, [triggerRecompile]);
 
   // Initial enter animations
@@ -129,29 +113,6 @@ const Header = () => {
         </div>
       </div>
 
-      <AnimatePresence>
-        {flash && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: -16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.92, y: -10 }}
-            transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-            className="fixed top-[14%] left-1/2 -translate-x-1/2 z-[999996] bg-[#23150d] text-[#d49b6a]
-              font-clash font-bold text-base px-6 py-3.5 rounded-full border border-[#d49b6a]/40
-              flex items-center gap-2.5 whitespace-nowrap"
-            style={{ boxShadow: '0 0 40px rgba(212, 155, 106,0.35), 0 20px 60px rgba(0,0,0,0.5)' }}
-          >
-            <motion.span
-              className="text-xl"
-              animate={{ rotate: [0, -12, 12, -8, 0] }}
-              transition={{ duration: 0.6, ease: 'easeInOut' }}
-            >
-              💻
-            </motion.span>
-            {flash}
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 };

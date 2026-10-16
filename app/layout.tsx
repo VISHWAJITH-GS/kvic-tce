@@ -6,7 +6,6 @@ import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
 import SmoothScrolling from "./components/SmoothScrolling";
 import BottomNavCluster from "./components/BottomNavCluster";
-import DeferredWidgets from "./components/DeferredWidgets";
 import SiteMaintenance from "./components/SiteMaintenance";
 import { LanguageProvider } from "./context/LanguageContext";
 import { SITE_MAINTENANCE_MODE } from "./maintenance";
@@ -50,7 +49,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Navbar />
               <div className="flex-1">{children}</div>
               <Footer />
-              <DeferredWidgets />
             </SmoothScrolling>
           </LanguageProvider>
         )}

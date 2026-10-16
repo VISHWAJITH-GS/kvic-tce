@@ -55,7 +55,7 @@ export default function ContourBackdrop() {
 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden" style={{ background: '#1a0f08' }}>
-      {/* ───────── layer 1: wall, floor, shadows ───────── */}
+      {/* --------- layer 1: wall, floor, shadows --------- */}
       <svg {...svgProps}>
         <defs>
           <radialGradient id="gwWall" cx={CX} cy={CY} r="950" gradientUnits="userSpaceOnUse">
@@ -96,7 +96,7 @@ export default function ContourBackdrop() {
         </g>
       </svg>
 
-      {/* ───────── layer 2: the wheel (rotating) with its soft wall shadow ───────── */}
+      {/* --------- layer 2: the wheel (rotating) with its soft wall shadow --------- */}
       <svg {...svgProps}>
         <defs>
           <linearGradient id="gwSpoke" x1="0" y1="0" x2="0" y2="1">
@@ -156,7 +156,7 @@ export default function ContourBackdrop() {
         </g>
       </svg>
 
-      {/* ───────── layer 3: frame, spindle, band, thread, cotton (static + small motions) ───────── */}
+      {/* --------- layer 3: frame, spindle, band, thread, cotton (static + small motions) --------- */}
       <svg {...svgProps}>
         <defs>
           <linearGradient id="gwWood" x1="0" y1="0" x2="0" y2="1">

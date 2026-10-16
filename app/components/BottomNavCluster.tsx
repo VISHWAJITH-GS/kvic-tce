@@ -18,9 +18,6 @@ export default function BottomNavCluster() {
   const [scrollUp, setScrollUp] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const playPillOffset = useStackOffset('play-pill');
-  const hintOffset = useStackOffset('terminal-hint');
-  const toastOffset = useStackOffset('egg-toast');
-  const totalOffset = playPillOffset + hintOffset + toastOffset;
 
   useEffect(() => on<boolean>('navbar:collapsed', setNavCollapsed), []);
 
@@ -68,7 +65,7 @@ export default function BottomNavCluster() {
           <motion.div
             key="bottom-nav-cluster"
             initial={{ opacity: 0, y: 60 }}
-            animate={{ opacity: 1, y: -totalOffset }}
+            animate={{ opacity: 1, y: -playPillOffset }}
             exit={{ opacity: 0, y: 60 }}
             transition={{
               opacity: { duration: 0.35, ease: EASE },
