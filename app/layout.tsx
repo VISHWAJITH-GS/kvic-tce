@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -10,14 +9,6 @@ import SiteMaintenance from "./components/SiteMaintenance";
 import { LanguageProvider } from "./context/LanguageContext";
 import { SITE_MAINTENANCE_MODE } from "./maintenance";
 
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-ibm-plex-mono",
-  display: "swap",
-  fallback: ["ui-monospace", "monospace"],
-});
-
 export const metadata: Metadata = {
   title: "People's Education Programme · மக்கள் கல்வித் திட்டம் (2026-2027) | KVIC & TCE Madurai",
   description:
@@ -26,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${ibmPlexMono.variable} antialiased`}>
+    <html lang="en" suppressHydrationWarning className="antialiased">
       <head>
         <link rel="preload" as="image" href="/bg.svg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
