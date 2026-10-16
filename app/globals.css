@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.cdnfonts.com/css/google-sans');
+@import "tailwindcss";
+
+@theme {
+  --font-clash: 'Google Sans', 'Google Sans Display', 'Product Sans', 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Nirmala UI', sans-serif;
+  --font-cabinet-grotesk: 'Google Sans', 'Product Sans', 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Nirmala UI', sans-serif;
+  --font-google-sans: 'Google Sans', 'Product Sans', 'Plus Jakarta Sans', 'Noto Sans Tamil', sans-serif;
+  --font-terminal: var(--font-ibm-plex-mono), "Courier New", monospace;
+}
+
+:root {
+  --background: #23150d;
+  --foreground: #eeeeee;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: 'Google Sans', 'Product Sans', 'Plus Jakarta Sans', sans-serif;
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #23150d;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Google Sans', 'Product Sans', 'Plus Jakarta Sans', 'Noto Sans Tamil', sans-serif;
+
+  scrollbar-width: none; 
+  -ms-overflow-style: none;
+}
+
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+
+::selection {
+  background-color: #d49b6a;
+  color: #2e1b12;
+}
+::-moz-selection {
+  background-color: #d49b6a;
+  color: #2e1b12;
+}
+
+
+@media (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+
+  body.native-cursor,
+  body.native-cursor * {
+    cursor: revert !important;
+  }
+}
+
+@keyframes terminal-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.terminal-cursor {
+  animation: terminal-blink 1s step-end infinite;
+}
+
+.terminal-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.25;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.5) 0.5px, transparent 0.6px);
+  background-size: 4px 4px;
+}
+
+.terminal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 155, 106, 0.4) transparent;
+}
+.terminal-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.terminal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 155, 106, 0.35);
+  border-radius: 999px;
+}
+.terminal-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 155, 106, 0.55);
+}
+
+.dual-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+}
+.dual-range::-webkit-slider-runnable-track {
+  -webkit-appearance: none;
+  background: transparent;
+}
+.dual-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  pointer-events: auto;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: #d49b6a;
+  border: 2px solid #140b06;
+  box-shadow: 0 0 0 1px rgba(212, 155, 106, 0.4);
+  cursor: pointer;
+}
+.dual-range::-moz-range-track {
+  background: transparent;
+  border: none;
+}
+.dual-range::-moz-range-thumb {
+  pointer-events: auto;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: #d49b6a;
+  border: 2px solid #140b06;
+  box-shadow: 0 0 0 1px rgba(212, 155, 106, 0.4);
+  cursor: pointer;
+}
+
+
+.home-hero-text {
+  min-height: calc(60svh - 100vw * 0.474652 + 40px);
+}
+@media (min-width: 640px) {
+  .home-hero-text {
+    min-height: calc(60svh - 100vw * 0.474652 + 64px);
+  }
+}
+@media (min-width: 768px) {
+  .home-hero-text {
+    min-height: calc(100vh - 100vw * 0.474652 + 88px);
+  }
+}
+@media (min-width: 1024px) {
+  .home-hero-text {
+    min-height: calc(100vh - 100vw * 0.474652 + 112px);
+  }
+}
