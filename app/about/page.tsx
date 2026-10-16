@@ -50,29 +50,38 @@ const KVIC_TIMELINE = [
   },
 ];
 
-const KVIC_SCHEMES = [
+interface Scheme {
+  icon: string;
+  titleEn: string;
+  titleTa: string;
+  descEn: string;
+  descTa: string;
+}
+
+const KVIC_SCHEMES: Scheme[] = [
   {
+    icon: '🧵',
     titleEn: 'Khadi & Handloom Development',
     titleTa: 'கதர் மற்றும் கைத்தறி வளர்ச்சி',
     descEn: 'Empowering spinning and handloom weaving clusters via modern charkhas, eco-dyes, and global market linkages.',
     descTa: 'பாரம்பரிய ராட்டினங்கள் (Charkha) மற்றும் தறிகள் மூலம் நூல் நூற்பு மற்றும் நெசவுத் தொழிலை மேம்படுத்துதல்.',
   },
   {
-
+    icon: '💼',
     titleEn: 'PMEGP Scheme',
     titleTa: 'PMEGP திட்டம்',
     descEn: 'Prime Minister’s Employment Generation Programme extending collateral-free loans and central subsidies for youth-led rural startups.',
     descTa: 'Prime Minister’s Employment Generation Programme மூலமாகக் கிராமப்புற இளைஞர்களுக்குப் புதிய தொழில் தொடங்கக் கடனுதவியும் மானியமும் வழங்குதல்.',
   },
   {
-
+    icon: '🐝',
     titleEn: 'Honey Mission (Beekeeping)',
     titleTa: 'தேனீ வளர்ப்பு (Honey Mission)',
     descEn: 'Providing scientific beekeeping bee boxes, honey extractors, and master training to boost rural agrarian income.',
     descTa: 'கிராமப்புற விவசாயிகளின் வருமானத்தைப் பெருக்கத் தேனீ வளர்ப்புப் பெட்டிகள் மற்றும் பயிற்சிகளை வழங்குதல்.',
   },
   {
-
+    icon: '🏺',
     titleEn: 'Kumbhar Sashaktikaran Yojana (Pottery)',
     titleTa: 'மட்பாண்டத் தொழில் (Kumbhar Sashaktikaran Yojana)',
     descEn: 'Distributing modern electric potter wheels and pug mills to revive heritage terracotta and pottery craftsmanship.',
