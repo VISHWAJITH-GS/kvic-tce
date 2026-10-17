@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Scissors, Briefcase, Flower, HandHeart, Flag, Leaf } from '@phosphor-icons/react';
 import MarqueeCTA from '../components/MarqueeCTA';
 import ContourBackdrop from '../components/ContourBackdrop';
 import Countdown from '../components/Countdown';
@@ -51,7 +52,7 @@ const KVIC_TIMELINE = [
 ];
 
 interface Scheme {
-  icon: string;
+  icon: React.ComponentType<{ size?: number | string; weight?: string; className?: string }>;
   titleEn: string;
   titleTa: string;
   descEn: string;
@@ -60,28 +61,28 @@ interface Scheme {
 
 const KVIC_SCHEMES: Scheme[] = [
   {
-    icon: '🧵',
+    icon: Scissors,
     titleEn: 'Khadi & Handloom Development',
     titleTa: 'கதர் மற்றும் கைத்தறி வளர்ச்சி',
     descEn: 'Empowering spinning and handloom weaving clusters via modern charkhas, eco-dyes, and global market linkages.',
     descTa: 'பாரம்பரிய ராட்டினங்கள் (Charkha) மற்றும் தறிகள் மூலம் நூல் நூற்பு மற்றும் நெசவுத் தொழிலை மேம்படுத்துதல்.',
   },
   {
-    icon: '💼',
+    icon: Briefcase,
     titleEn: 'PMEGP Scheme',
     titleTa: 'PMEGP திட்டம்',
     descEn: 'Prime Minister’s Employment Generation Programme extending collateral-free loans and central subsidies for youth-led rural startups.',
     descTa: 'Prime Minister’s Employment Generation Programme மூலமாகக் கிராமப்புற இளைஞர்களுக்குப் புதிய தொழில் தொடங்கக் கடனுதவியும் மானியமும் வழங்குதல்.',
   },
   {
-    icon: '🐝',
+    icon: Flower,
     titleEn: 'Honey Mission (Beekeeping)',
     titleTa: 'தேனீ வளர்ப்பு (Honey Mission)',
     descEn: 'Providing scientific beekeeping bee boxes, honey extractors, and master training to boost rural agrarian income.',
     descTa: 'கிராமப்புற விவசாயிகளின் வருமானத்தைப் பெருக்கத் தேனீ வளர்ப்புப் பெட்டிகள் மற்றும் பயிற்சிகளை வழங்குதல்.',
   },
   {
-    icon: '🏺',
+    icon: HandHeart,
     titleEn: 'Kumbhar Sashaktikaran Yojana (Pottery)',
     titleTa: 'மட்பாண்டத் தொழில் (Kumbhar Sashaktikaran Yojana)',
     descEn: 'Distributing modern electric potter wheels and pug mills to revive heritage terracotta and pottery craftsmanship.',
@@ -230,7 +231,9 @@ function AboutPageContent() {
           <div className="max-w-5xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="p-6 sm:p-8 rounded-2xl border border-[#d49b6a]/25 bg-[#170c06]">
-                <span className="text-2xl mb-3 block">🇮🇳</span>
+                <div className="w-10 h-10 rounded-xl bg-[#23150d] border border-[#d49b6a]/30 flex items-center justify-center text-[#d49b6a] mb-4">
+                  <Flag size={22} weight="duotone" />
+                </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">
                   <RecompileText en="Historic Significance of Khadi" ta="வரலாற்றின் முக்கிய சுவாரசியங்கள்" />
                 </h3>
@@ -257,7 +260,9 @@ function AboutPageContent() {
               </div>
 
               <div className="p-6 sm:p-8 rounded-2xl border border-[#d49b6a]/25 bg-[#170c06]">
-                <span className="text-2xl mb-3 block">🌿</span>
+                <div className="w-10 h-10 rounded-xl bg-[#23150d] border border-[#d49b6a]/30 flex items-center justify-center text-[#d49b6a] mb-4">
+                  <Leaf size={22} weight="duotone" />
+                </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">
                   <RecompileText en="Khadi in Modern Sustainable Fashion" ta="நவீன ஃபேஷன் உலகிற்கு கதர்" />
                 </h3>
@@ -294,17 +299,22 @@ function AboutPageContent() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {KVIC_SCHEMES.map((scheme, idx) => (
-                <div key={idx} className="p-6 rounded-2xl border border-[#d49b6a]/20 bg-[#160a04]">
-                  <span className="text-3xl mb-3 block">{scheme.icon}</span>
-                  <h3 className="text-lg sm:text-xl font-bold text-white mb-2">
-                    <RecompileText en={scheme.titleEn} ta={scheme.titleTa} />
-                  </h3>
-                  <p className="text-sm text-[#dfc6ab]/75 leading-relaxed">
-                    <RecompileText en={scheme.descEn} ta={scheme.descTa} />
-                  </p>
-                </div>
-              ))}
+              {KVIC_SCHEMES.map((scheme, idx) => {
+                const SchemeIcon = scheme.icon;
+                return (
+                  <div key={idx} className="p-6 rounded-2xl border border-[#d49b6a]/20 bg-[#160a04]">
+                    <div className="w-12 h-12 rounded-xl bg-[#23150d] border border-[#d49b6a]/30 flex items-center justify-center text-[#d49b6a] mb-4">
+                      <SchemeIcon size={24} weight="duotone" />
+                    </div>
+                    <h3 className="text-lg sm:text-xl font-bold text-white mb-2">
+                      <RecompileText en={scheme.titleEn} ta={scheme.titleTa} />
+                    </h3>
+                    <p className="text-sm text-[#dfc6ab]/75 leading-relaxed">
+                      <RecompileText en={scheme.descEn} ta={scheme.descTa} />
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>

@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { MapPin, CalendarBlank, Clock, Chats, NotePencil } from '@phosphor-icons/react';
 import type { GalleryEvent } from './eventsData';
 
 const overlayVariants = {
@@ -119,11 +120,13 @@ export default function EventModal({ event, onClose }: EventModalProps) {
                 <h2 className="text-white text-xl sm:text-2xl font-clash font-bold leading-tight mb-2">
                   {title}
                 </h2>
-                <p className="text-xs text-[#dfc6ab]/70">
-                  📍 {event.venue}
+                <p className="text-xs text-[#dfc6ab]/70 flex items-center gap-1.5">
+                  <MapPin size={13} weight="bold" className="text-[#d49b6a] shrink-0" />
+                  <span>{event.venue}</span>
                 </p>
-                <p className="text-xs text-[#d49b6a] font-semibold mt-1">
-                  🗓️ {event.date}
+                <p className="text-xs text-[#d49b6a] font-semibold mt-1 flex items-center gap-1.5">
+                  <CalendarBlank size={13} weight="bold" className="shrink-0" />
+                  <span>{event.date}</span>
                 </p>
               </div>
             </div>
@@ -137,17 +140,20 @@ export default function EventModal({ event, onClose }: EventModalProps) {
                   <div className="flex flex-wrap gap-2 pb-1">
                     {event.duration && (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#d49b6a]/15 border border-[#d49b6a]/30 text-[#d49b6a] text-xs font-semibold">
-                        ⏱️ {event.duration}
+                        <Clock size={14} weight="bold" className="shrink-0" />
+                        <span>{event.duration}</span>
                       </span>
                     )}
                     {event.language && (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#d49b6a]/15 border border-[#d49b6a]/30 text-[#d49b6a] text-xs font-semibold">
-                        🗣️ {event.language}
+                        <Chats size={14} weight="bold" className="shrink-0" />
+                        <span>{event.language}</span>
                       </span>
                     )}
                     {event.wordLimit && (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#d49b6a]/15 border border-[#d49b6a]/30 text-[#d49b6a] text-xs font-semibold">
-                        📝 {event.wordLimit}
+                        <NotePencil size={14} weight="bold" className="shrink-0" />
+                        <span>{event.wordLimit}</span>
                       </span>
                     )}
                   </div>

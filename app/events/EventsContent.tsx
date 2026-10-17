@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { motion } from 'motion/react';
+import { Scroll, Briefcase, Bank, Flag, MapPin, MicrophoneStage, Article, Clock, Chats, NotePencil, Sparkle } from '@phosphor-icons/react';
 import ContourBackdrop from '../components/ContourBackdrop';
 import EventModal from './EventModal';
 import { EVENTS_DATA, type GalleryEvent } from './eventsData';
@@ -19,22 +20,22 @@ const CircularGallery = dynamic(() => import('./CircularGallery'), {
 
 const OBJECTIVES = [
   {
-    icon: '📜',
+    icon: Scroll,
     title: 'காதியின் வரலாறு & சிறப்புகள்',
     desc: 'காதியின் வரலாறு மற்றும் சிறப்புகளை மாணவர்களுக்கு எடுத்துரைத்தல்.',
   },
   {
-    icon: '💼',
+    icon: Briefcase,
     title: 'கிராமப்புறத் தொழில் & தொழில்முனைவு',
     desc: 'கிராமப்புறத் தொழில்கள் மற்றும் தொழில்முனைவோரை ஊக்குவித்தல்.',
   },
   {
-    icon: '🏛️',
+    icon: Bank,
     title: 'KVIC முக்கியத் திட்டங்கள்',
     desc: 'KVIC அமைப்பின் முக்கியத் திட்டங்களை அறிமுகப்படுத்துதல்.',
   },
   {
-    icon: '🇮🇳',
+    icon: Flag,
     title: 'சுதேசி & தற்சார்பு இந்தியா',
     desc: 'சுதேசி கொள்கை மற்றும் தற்சார்பு இந்தியாவின் முக்கியத்துவத்தை உணர்த்துதல்.',
   },
@@ -52,7 +53,7 @@ export default function EventsContent({ events: _events }: { events?: any } = {}
       <ContourBackdrop />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 space-y-16 sm:space-y-20">
-        
+
         {/* ========================================================= */}
         {/* HERO / PROGRAM HEADER */}
         {/* ========================================================= */}
@@ -76,7 +77,7 @@ export default function EventsContent({ events: _events }: { events?: any } = {}
 
           {/* Venue Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#160a04]/90 border border-[#d49b6a]/50 text-[#d49b6a] text-sm sm:text-base font-semibold shadow-md mb-4">
-            <span>📍</span>
+            <MapPin size={16} weight="bold" className="shrink-0" />
             <span>இடம்: தியாகராஜர் பொறியியல் கல்லூரி (TCE), மதுரை</span>
           </div>
 
@@ -139,26 +140,29 @@ export default function EventsContent({ events: _events }: { events?: any } = {}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-            {OBJECTIVES.map((obj, idx) => (
-              <motion.div
-                key={idx}
-                whileHover={{ y: -4, borderColor: 'rgba(212,155,106,0.7)' }}
-                transition={{ duration: 0.2 }}
-                className="group relative rounded-xl bg-[#160a04]/90 border border-[#d49b6a]/25 p-5 sm:p-6 shadow-lg hover:shadow-[#d49b6a]/10 flex items-start gap-4"
-              >
-                <div className="w-12 h-12 rounded-xl bg-[#23150d] border border-[#d49b6a]/35 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
-                  {obj.icon}
-                </div>
-                <div>
-                  <h3 className="text-white font-bold text-base sm:text-lg mb-1 group-hover:text-[#d49b6a] transition-colors">
-                    {obj.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#dfc6ab]/80 leading-relaxed">
-                    {obj.desc}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
+            {OBJECTIVES.map((obj, idx) => {
+              const ObjIcon = obj.icon;
+              return (
+                <motion.div
+                  key={idx}
+                  whileHover={{ y: -4, borderColor: 'rgba(212,155,106,0.7)' }}
+                  transition={{ duration: 0.2 }}
+                  className="group relative rounded-xl bg-[#160a04]/90 border border-[#d49b6a]/25 p-5 sm:p-6 shadow-lg hover:shadow-[#d49b6a]/10 flex items-start gap-4"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-[#23150d] border border-[#d49b6a]/35 flex items-center justify-center text-[#d49b6a] shrink-0 group-hover:scale-110 transition-transform">
+                    <ObjIcon size={24} weight="duotone" />
+                  </div>
+                  <div>
+                    <h3 className="text-white font-bold text-base sm:text-lg mb-1 group-hover:text-[#d49b6a] transition-colors">
+                      {obj.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#dfc6ab]/80 leading-relaxed">
+                      {obj.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </motion.section>
 
@@ -187,7 +191,7 @@ export default function EventsContent({ events: _events }: { events?: any } = {}
             </p>
 
             <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#d49b6a]/40 bg-[#160a04]/90 px-4 py-2 shadow-md">
-              <span className="text-[#d49b6a] text-sm">★</span>
+              <Sparkle size={14} weight="fill" className="text-[#d49b6a] shrink-0" />
               <p className="text-xs sm:text-sm font-semibold text-[#d49b6a]">
                 அனைத்து பங்கேற்பாளர்களுக்கும் E-சான்றிதழ் வழங்கப்படும்; வெற்றியாளர்களுக்கு பரிசுகள் உண்டு.
               </p>
@@ -219,8 +223,9 @@ export default function EventsContent({ events: _events }: { events?: any } = {}
                 <div>
                   {/* Top Badge & Title */}
                   <div className="flex items-center justify-between mb-3">
-                    <span className="px-3 py-1 rounded-full bg-[#d49b6a]/20 border border-[#d49b6a]/40 text-[#d49b6a] text-xs font-bold uppercase tracking-wider">
-                      🎙️ பேச்சுப் போட்டி
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d49b6a]/20 border border-[#d49b6a]/40 text-[#d49b6a] text-xs font-bold uppercase tracking-wider">
+                      <MicrophoneStage size={14} weight="bold" />
+                      <span>பேச்சுப் போட்டி</span>
                     </span>
                     <span className="text-xs text-[#dfc6ab]/70 font-semibold">
                       பதிவு: முற்றிலும் இலவசம்
@@ -234,13 +239,16 @@ export default function EventsContent({ events: _events }: { events?: any } = {}
                   {/* Highlights Bar */}
                   <div className="flex flex-wrap gap-2 mb-5">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#23150d] border border-[#d49b6a]/30 text-xs font-semibold text-[#d49b6a]">
-                      ⏱️ 3–5 நிமிடங்கள்
+                      <Clock size={13} weight="bold" className="shrink-0" />
+                      <span>3–5 நிமிடங்கள்</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#23150d] border border-[#d49b6a]/30 text-xs font-semibold text-[#dfc6ab]">
-                      🗣️ தமிழ் மட்டும்
+                      <Chats size={13} weight="bold" className="shrink-0 text-[#d49b6a]" />
+                      <span>தமிழ் மட்டும்</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#23150d] border border-[#d49b6a]/30 text-xs font-semibold text-[#dfc6ab]">
-                      📍 TCE அரங்கம்
+                      <MapPin size={13} weight="bold" className="shrink-0 text-[#d49b6a]" />
+                      <span>TCE</span>
                     </span>
                   </div>
 
@@ -299,8 +307,9 @@ export default function EventsContent({ events: _events }: { events?: any } = {}
                 <div>
                   {/* Top Badge & Title */}
                   <div className="flex items-center justify-between mb-3">
-                    <span className="px-3 py-1 rounded-full bg-[#d49b6a]/20 border border-[#d49b6a]/40 text-[#d49b6a] text-xs font-bold uppercase tracking-wider">
-                      ✍️ கட்டுரைப் போட்டி
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d49b6a]/20 border border-[#d49b6a]/40 text-[#d49b6a] text-xs font-bold uppercase tracking-wider">
+                      <Article size={14} weight="bold" />
+                      <span>கட்டுரைப் போட்டி</span>
                     </span>
                     <span className="text-xs text-[#dfc6ab]/70 font-semibold">
                       பதிவு: முற்றிலும் இலவசம்
@@ -314,13 +323,16 @@ export default function EventsContent({ events: _events }: { events?: any } = {}
                   {/* Highlights Bar */}
                   <div className="flex flex-wrap gap-2 mb-5">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#23150d] border border-[#d49b6a]/30 text-xs font-semibold text-[#d49b6a]">
-                      ⏱️ 45 நிமிடம் – 1 மணி நேரம்
+                      <Clock size={13} weight="bold" className="shrink-0" />
+                      <span>45 நிமிடம் – 1 மணி நேரம்</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#23150d] border border-[#d49b6a]/30 text-xs font-semibold text-[#dfc6ab]">
-                      📝 800–1,000 சொற்கள்
+                      <NotePencil size={13} weight="bold" className="shrink-0 text-[#d49b6a]" />
+                      <span>800–1,000 சொற்கள்</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#23150d] border border-[#d49b6a]/30 text-xs font-semibold text-[#dfc6ab]">
-                      📍 TCE தேர்வு அரங்கம்
+                      <MapPin size={13} weight="bold" className="shrink-0 text-[#d49b6a]" />
+                      <span>TCE</span>
                     </span>
                   </div>
 

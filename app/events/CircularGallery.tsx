@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from 'react';
 import type { GalleryEvent } from './eventsData';
-import { CaretLeft, CaretRight } from '@phosphor-icons/react';
+import { CaretLeft, CaretRight, MapPin, CalendarBlank } from '@phosphor-icons/react';
 
 interface CircularGalleryProps {
   items: GalleryEvent[];
@@ -206,8 +206,9 @@ export default function CircularGallery({
                   </div>
 
                   <div className="absolute bottom-2 left-3 right-3 z-10">
-                    <p className="text-[11px] text-[#d49b6a] font-semibold truncate">
-                      📍 {item.venue}
+                    <p className="text-[11px] text-[#d49b6a] font-semibold truncate flex items-center gap-1.5">
+                      <MapPin size={12} weight="bold" className="shrink-0" />
+                      <span className="truncate">{item.venue}</span>
                     </p>
                   </div>
                 </div>
@@ -218,8 +219,9 @@ export default function CircularGallery({
                     <h3 className="text-white text-base sm:text-lg font-clash font-bold leading-snug line-clamp-2 mb-1 group-hover:text-[#d49b6a] transition-colors">
                       {item.title}
                     </h3>
-                    <p className="text-xs text-[#dfc6ab]/70 font-medium">
-                      🗓️ {item.date}
+                    <p className="text-xs text-[#dfc6ab]/70 font-medium flex items-center gap-1.5">
+                      <CalendarBlank size={12} weight="bold" className="shrink-0 text-[#d49b6a]" />
+                      <span>{item.date}</span>
                     </p>
                   </div>
 

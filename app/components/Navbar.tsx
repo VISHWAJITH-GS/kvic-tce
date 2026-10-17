@@ -57,14 +57,12 @@ function TerminalMenu({
             >
               <span
                 aria-hidden
-                className={`absolute -left-7 top-0 h-full w-[3px] bg-[#d49b6a] transition-opacity duration-200 ${
-                  active ? 'opacity-100' : 'opacity-0'
-                }`}
+                className={`absolute -left-7 top-0 h-full w-[3px] bg-[#d49b6a] transition-opacity duration-200 ${active ? 'opacity-100' : 'opacity-0'
+                  }`}
               />
               <span
                 className={`block font-clash text-[2.1rem] font-bold lowercase leading-[1.04] tracking-tight
-                  transition-transform duration-200 group-hover:translate-x-1.5 sm:text-[2.6rem] ${
-                    active ? 'text-[#d49b6a]' : 'text-[#dfc6ab]'
+                  transition-transform duration-200 group-hover:translate-x-1.5 sm:text-[2.6rem] ${active ? 'text-[#d49b6a]' : 'text-[#dfc6ab]'
                   }`}
               >
                 <RecompileText en={r.labelEn} ta={r.labelTa} />
@@ -192,7 +190,7 @@ const Navbar = () => {
             onClick={closeMenu}
             data-cursor="TCE Madurai"
             className="shrink-0 flex items-center"
-            title="Thiagarajar College of Engineering, Madurai"
+
           >
             <img
               src="/tce-logo.png"
@@ -207,7 +205,7 @@ const Navbar = () => {
             onClick={closeMenu}
             data-cursor="KVIC India"
             className="shrink-0 flex items-center bg-white rounded-md p-1 shadow-sm hover:opacity-90 transition-opacity"
-            title="Khadi and Village Industries Commission"
+
           >
             <img
               src="/kvic-logo.png"

@@ -118,7 +118,7 @@ export default function HomepageContent() {
                 <h4 className="text-xl sm:text-2xl font-clash font-bold text-white mb-2">
                   <RecompileText
                     en="Oratorical Competition"
-                    ta="பேச்சுப்போட்டி (Oratorical Competition)"
+                    ta="பேச்சுப்போட்டி"
                   />
                 </h4>
                 <p className="text-xs sm:text-sm text-[#d49b6a] font-semibold mb-4">
@@ -173,7 +173,7 @@ export default function HomepageContent() {
                 <h4 className="text-xl sm:text-2xl font-clash font-bold text-white mb-2">
                   <RecompileText
                     en="Essay Writing Competition"
-                    ta="கட்டுரைப்போட்டி (Essay Writing)"
+                    ta="கட்டுரைப்போட்டி"
                   />
                 </h4>
                 <p className="text-xs sm:text-sm text-[#d49b6a] font-semibold mb-4">
