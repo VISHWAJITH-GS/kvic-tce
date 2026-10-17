@@ -7,7 +7,8 @@ import { EVENTS_MAINTENANCE } from '../maintenance';
 export const revalidate = 900;
 
 export const metadata = {
-  title: 'நிகழ்வுகள் & போட்டிகள் | மக்கள் கல்வித் திட்டம்',
+  title: 'KVIC – காதி விழிப்புணர்வு மற்றும் கிராமப்புற மேம்பாட்டு நிகழ்ச்சி | தியாகராஜர் பொறியியல் கல்லூரி (TCE)',
+  description: 'தியாகராஜர் பொறியியல் கல்லூரி (TCE), மதுரை - காதி விழிப்புணர்வு நிகழ்ச்சி, பேச்சுப் போட்டி மற்றும் கட்டுரைப் போட்டி விவரங்கள்.',
 };
 
 export default async function EventsPage() {

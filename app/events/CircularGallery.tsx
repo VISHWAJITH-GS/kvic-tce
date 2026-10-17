@@ -166,7 +166,7 @@ export default function CircularGallery({
                 onClick={(e) => {
                   e.stopPropagation();
                   if (!hasMovedRef.current) {
-                    if (isCenter) {
+                    if (isCenter || items.length <= 2) {
                       onEventClick?.(item);
                     } else {
                       targetScrollRef.current = clamp(i - centerIndex);
@@ -174,7 +174,7 @@ export default function CircularGallery({
                   }
                 }}
                 className={`absolute pointer-events-auto transition-shadow duration-300 rounded-2xl overflow-hidden border ${
-                  isCenter
+                  isCenter || items.length <= 2
                     ? 'border-[#d49b6a] shadow-[0_0_35px_rgba(212,155,106,0.3)] ring-1 ring-[#d49b6a]/50'
                     : 'border-[#d49b6a]/30 shadow-2xl'
                 } bg-[#160a04] flex flex-col group`}
@@ -201,7 +201,7 @@ export default function CircularGallery({
                   {/* Top Badge */}
                   <div className="absolute top-3 left-3 z-10">
                     <span className="px-2.5 py-1 rounded-md bg-[#23150d]/90 border border-[#d49b6a]/40 text-[#d49b6a] text-[10px] font-bold tracking-wider uppercase">
-                      நிகழ்வு #{i + 1}
+                      போட்டி #{i + 1}
                     </span>
                   </div>
 

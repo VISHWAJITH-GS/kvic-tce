@@ -132,6 +132,27 @@ export default function EventModal({ event, onClose }: EventModalProps) {
             <div className="flex flex-col flex-1 overflow-hidden bg-[#160a04]/90">
               {/* Scrollable content */}
               <div className="flex-1 overflow-y-auto px-5 sm:px-7 py-6 space-y-5">
+                {/* Key Meta Badges */}
+                {(event.duration || event.language || event.wordLimit) && (
+                  <div className="flex flex-wrap gap-2 pb-1">
+                    {event.duration && (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#d49b6a]/15 border border-[#d49b6a]/30 text-[#d49b6a] text-xs font-semibold">
+                        ⏱️ {event.duration}
+                      </span>
+                    )}
+                    {event.language && (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#d49b6a]/15 border border-[#d49b6a]/30 text-[#d49b6a] text-xs font-semibold">
+                        🗣️ {event.language}
+                      </span>
+                    )}
+                    {event.wordLimit && (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#d49b6a]/15 border border-[#d49b6a]/30 text-[#d49b6a] text-xs font-semibold">
+                        📝 {event.wordLimit}
+                      </span>
+                    )}
+                  </div>
+                )}
+
                 {/* Topics */}
                 {topics && topics.length > 0 && (
                   <div>
