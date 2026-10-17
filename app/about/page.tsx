@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Scissors, Briefcase, Flower, HandHeart, Flag, Leaf } from '@phosphor-icons/react';
+import { Scissors, Briefcase, Flower, HandHeart, Flag, Leaf, type Icon } from '@phosphor-icons/react';
 import MarqueeCTA from '../components/MarqueeCTA';
 import ContourBackdrop from '../components/ContourBackdrop';
 import Countdown from '../components/Countdown';
@@ -52,7 +52,7 @@ const KVIC_TIMELINE = [
 ];
 
 interface Scheme {
-  icon: React.ComponentType<{ size?: number | string; weight?: string; className?: string }>;
+  icon: Icon;
   titleEn: string;
   titleTa: string;
   descEn: string;
